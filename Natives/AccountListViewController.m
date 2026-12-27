@@ -265,11 +265,16 @@
             self.modalInPresentation = NO;
             self.tableView.userInteractionEnabled = YES;
             [self removeActivityIndicatorFrom:cell];
-            cell.detailTextLabel.text = [status localizedDescription];
-            NSData *errorData = ((NSError *)status).userInfo[AFNetworkingOperationFailingURLResponseDataErrorKey];
-            NSString *errorStr = [[NSString alloc] initWithData:errorData encoding:NSUTF8StringEncoding];
-            NSLog(@"[MSA] Error: %@", errorStr);
-            showDialog(localize(@"Error", nil), errorStr);
+            // The status can be an NSError or a plain message, with or without response data
+            NSString *message = [status isKindOfClass:NSError.class] ? [status localizedDescription] : [status description];
+            cell.detailTextLabel.text = message;
+            NSData *errorData = nil;
+            if ([status isKindOfClass:NSError.class]) {
+                errorData = ((NSError *)status).userInfo[AFNetworkingOperationFailingURLResponseDataErrorKey];
+            }
+            NSString *errorStr = errorData ? [[NSString alloc] initWithData:errorData encoding:NSUTF8StringEncoding] : nil;
+            NSLog(@"[MSA] Error: %@", errorStr ?: message);
+            showDialog(localize(@"Error", nil), errorStr ?: message);
         }
     } else if (success) {
         self.whenItemSelected();

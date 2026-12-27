@@ -1,0 +1,28 @@
+workflows:
+  conquer-ios:
+    name: Conquer iOS
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      xcode: latest
+    scripts:
+      - name: Get submodules
+        script: |
+          set -e
+          git submodule update --init --force
+          git -C Natives/external/MobileGlues -c submodule.src/main/cpp/3rdparty/perfetto.update=none submodule update --init --recursive --force
+      - name: Rename to Conquer
+        script: |
+          set -e
+          sed -i '' -e 's/>Amethyst</>Conquer</' -e 's/Angel Aura Amethyst/Conquer/g' Natives/Info.plist
+          sed -i '' -e 's/Angel Aura Amethyst/Conquer/g' -e 's/Amethyst/Conquer/g' Natives/resources/*.lproj/*.strings
+      - name: Install build tools
+        script: |
+          brew install ldid make cmake wget
+          brew install --cask zulu@8
+      - name: Build
+        script: |
+          export SLIMMED=1
+          gmake -j$(sysctl -n hw.ncpu) dsym package PLATFORM=2 BOOTJDK="$(/usr/libexec/java_home -v 1.8)/bin"
+    artifacts:
+      - artifacts/*.ipa

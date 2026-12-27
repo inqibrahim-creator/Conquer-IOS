@@ -61,6 +61,15 @@ void init_hookUIKitConstructor(void) {
 }
 @end
 
+// On iOS 26+ buttonGlassView can return a plain view instead of a UIControl.
+// UIControl has its own implementation, so this only catches non-controls
+// and stops the unrecognized selector crash after sign-in.
+@implementation UIView(sendActionsGuard)
+- (void)sendActionsForControlEvents:(UIControlEvents)controlEvents {
+    NSLog(@"[UIKit+hook] Ignored control event on %@, press Play again", self.class);
+}
+@end
+
 @implementation UIDevice(hook)
 
 - (NSString *)completeOSVersion {
