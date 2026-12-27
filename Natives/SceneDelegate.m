@@ -16,6 +16,9 @@ extern UIWindow *mainWindow;
     self.window = [[UIWindow alloc] initWithWindowScene:windowScene];
     self.window.frame = windowScene.coordinateSpace.bounds;
     mainWindow = self.window;
+    self.window.overrideUserInterfaceStyle = UIUserInterfaceStyleDark;
+    self.window.backgroundColor = UIColor.blackColor;
+    self.window.tintColor = [UIColor colorWithWhite:0.8 alpha:1.0];
     launchInitialViewController(self.window);
     [self.window makeKeyAndVisible];
 }
