@@ -125,6 +125,7 @@ add_executable(AngelAuraAmethyst
 
   installer/FabricInstallViewController.m
   installer/ForgeInstallViewController.m
+  installer/ModBrowserViewController.m
   installer/ModpackInstallViewController.m
   installer/FabricUtils.m
   installer/modpack/ModpackUtils.m
