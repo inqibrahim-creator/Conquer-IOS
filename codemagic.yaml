@@ -11,6 +11,11 @@ workflows:
           set -e
           git submodule update --init --force
           git -C Natives/external/MobileGlues -c submodule.src/main/cpp/3rdparty/perfetto.update=none submodule update --init --recursive --force
+      - name: Rename to Conquer
+        script: |
+          set -e
+          sed -i '' -e 's/>Amethyst</>Conquer</' -e 's/Angel Aura Amethyst/Conquer/g' Natives/Info.plist
+          sed -i '' -e 's/Angel Aura Amethyst/Conquer/g' -e 's/Amethyst/Conquer/g' Natives/resources/*.lproj/*.strings
       - name: Install build tools
         script: |
           brew install ldid make cmake wget
