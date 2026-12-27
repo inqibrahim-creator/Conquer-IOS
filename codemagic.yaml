@@ -7,7 +7,10 @@ workflows:
       xcode: latest
     scripts:
       - name: Get submodules
-        script: git submodule update --init --recursive
+        script: |
+          set -e
+          git submodule update --init --force
+          git -C Natives/external/MobileGlues -c submodule.src/main/cpp/3rdparty/perfetto.update=none submodule update --init --recursive --force
       - name: Install build tools
         script: |
           brew install ldid make cmake wget
